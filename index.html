@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1410">
+<title>Voz de lobo</title>
+<meta name="description" content="Práctica de idiomas y acentos en voz alta.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Mr+Dafoe&family=Noto+Serif+KR:wght@500&family=Noto+Serif+Thai:wght@500&display=swap">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<div class="cara" id="cara" role="img" aria-label="Los ojos verdes de un lobo blanco"><svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f9f6"/><stop offset=".6" stop-color="#b4c9be"/><stop offset="1" stop-color="#0a1410"/></linearGradient>
+<radialGradient id="iris" cx=".45" cy=".4" r=".6"><stop stop-color="#b8ffdc"/><stop offset=".45" stop-color="#00c47d"/><stop offset="1" stop-color="#064a35"/></radialGradient>
+<clipPath id="eye"><path d="M158 118C190 88 246 84 306 150C258 168 196 160 158 118Z"/></clipPath>
+<g id="half">
+<path d="M0 0H250C230 40 300 70 400 78V0Z" fill="#fff"/>
+<path d="M0 40C90 30 200 46 352 128L400 260H0Z" fill="#dbe7e0"/>
+<path d="M0 96C60 88 100 100 146 124C120 170 60 196 0 200Z" fill="#b7cbc0"/>
+<path d="M320 150C350 178 366 214 370 260H250C290 226 312 190 320 150Z" fill="#8fab9d"/>
+<path d="M352 0C372 50 384 90 400 128V0Z" fill="#c9d8d0"/>
+<path d="M112 98C176 56 262 62 344 158C300 190 190 190 112 98Z" fill="#12241c"/>
+<path d="M104 84C180 34 270 44 340 116C262 66 180 62 104 84Z" fill="#fff"/>
+<path class="halo" d="M158 118C190 88 246 84 306 150C258 168 196 160 158 118Z" fill="none" stroke="#8fe3c0" stroke-width="9"/>
+<g clip-path="url(#eye)"><rect x="140" y="70" width="180" height="110" fill="#e9fff4"/>
+<circle cx="236" cy="122" r="38" fill="url(#iris)" stroke="#04241a" stroke-width="4"/>
+<circle class="pup" cx="236" cy="122" r="13" fill="#04100b"/><circle cx="224" cy="109" r="6" fill="#fff"/>
+<path class="lid" d="M130 60H330V165C262 92 196 98 130 134Z" fill="#12241c"/></g>
+<g fill="none" stroke="#7f9c8e" stroke-width="3" stroke-linecap="round"><path d="M20 60C60 52 90 56 120 66M10 130C50 126 80 134 104 148M40 170C80 166 120 178 150 200M180 214C210 206 240 208 262 216M270 30C300 44 330 60 350 84"/></g>
+</g></defs>
+<rect width="800" height="260" fill="url(#fur)"/>
+<use href="#half"/><use href="#half" transform="translate(800) scale(-1 1)"/>
+<path d="M0 260V205C160 250 300 226 400 260C500 226 640 250 800 205V260Z" fill="#0a1410"/>
+</svg></div>
+<main>
+<h1>Voz de lobo</h1>
+<p id="cuenta" class="suave"></p>
+<h2>Para hoy</h2><div id="hoy" class="hoy"></div>
+<div id="idiomas" role="group" aria-label="Idioma"></div>
+<div id="acentos" role="group" aria-label="Acento"></div>
+<section class="acento"><h2 id="nombre"></h2><ul id="rasgos"></ul><p id="foco"></p></section>
+<div id="tabs" class="fila tabs" role="tablist"></div>
+<p id="aviso" role="status"></p>
+
+<section id="p-hablar">
+<div id="sinclave"><h3>El tutor necesita una clave gratis de Google</h3>
+<p>Se saca una vez, en dos minutos. Mientras tanto, Repetir ya funciona.</p><button type="button" class="blanco" id="ir-ajustes">Poner mi clave</button></div>
+<div id="conclave">
+<div id="modos" class="fila" role="group" aria-label="Práctica"></div>
+<p id="modo-texto" class="suave"></p>
+<div class="fila opciones"><label id="caja-nivel">Mi nivel <select id="nivel"></select></label><label>Voz <select id="voz"></select></label><button type="button" id="buscar">Buscar voces de esta región</button></div>
+<div class="fila"><button type="button" class="blanco" id="empezar"></button><button type="button" id="pausa"></button><span id="estado" role="status"></span></div>
+<p class="suave chico">Con audífonos se oye mejor y el tutor no se escucha a sí mismo.</p>
+<div id="charla" tabindex="0" role="log" aria-label="Conversación"></div><div id="resumen"></div>
+</div></section>
+
+<section id="p-repetir" hidden>
+<p>Oye. Repite. Grábate y compárate. El color muestra qué palabras entendió el navegador, no qué tan bueno es tu acento.</p>
+<p id="aviso-voz" class="suave"></p><button type="button" id="nuevas"></button><div id="frases"></div></section>
+
+<section id="p-cuaderno" hidden><p>Lo que te cuesta vuelve pronto. Lo que ya te sale vuelve cada vez más lejos.</p>
+<p id="mazo-nota"></p><div id="mazo"></div><p id="mazo-luego" class="suave"></p></section>
+
+<section id="p-ajustes" hidden>
+<h3>Tu clave de Google</h3>
+<ol><li>Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> con tu cuenta.</li><li>Crea una clave en un proyecto sin facturación. Así no puede cobrarte.</li><li>Pégala aquí. No se la mandes a nadie.</li></ol>
+<form id="form-clave" class="fila"><label for="clave">Clave</label><input id="clave" type="password" autocomplete="off" spellcheck="false"><button class="blanco">Guardar</button></form>
+<p id="estado-clave"></p><button type="button" id="borrar-clave">Borrar la clave</button>
+<p class="suave">La clave se queda en este navegador y solo viaja a Google. En el plan gratis, Google puede usar lo que dices para mejorar sus productos. No le cuentes nada privado.</p>
+<h3><label for="quien">Quién eres, para el tutor</label></h3>
+<textarea id="quien" rows="3" maxlength="600" placeholder="Tu oficio, tus metas, el papel que preparas"></textarea>
+<h3>Tu avance</h3><p>Vive en este navegador. Para llevarlo a otro, descárgalo y cárgalo allá. La clave no va en el archivo.</p>
+<div class="fila"><button type="button" id="exportar">Descargar mi avance</button><label class="boton" for="importar">Cargar un avance</label><input id="importar" type="file" accept="application/json,.json"></div>
+</section>
+</main>
+<noscript>Voz de lobo necesita JavaScript.</noscript>
+<script type="module" src="app.js"></script></body></html>

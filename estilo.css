@@ -1,0 +1,60 @@
+:root{color-scheme:dark;--fondo:#0a1410;--hondo:#0f211a;--campo:#0b6e4f;--jade:#00a86b;--menta:#8fe3c0;--suave:#c3d6cc;--linea:#2b4a3d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:#fff;font:500 19px/1.45 "Cormorant Garamond","Noto Serif Thai","Noto Serif KR",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+main{max-width:1000px;margin:auto;padding:0 max(16px,4vw) 64px}
+.cara{position:relative;height:clamp(170px,30vw,330px);overflow:hidden;background:#9fb8ac}
+.cara svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font:400 clamp(44px,8vw,76px)/1 "Mr Dafoe",cursive;margin:-.55em 0 .15em;position:relative;text-shadow:0 2px 14px #0a1410}
+h2{font-size:29px;line-height:1.15;font-weight:600;margin:0 0 8px}
+h3{font-size:24px;line-height:1.2;font-weight:600;margin:26px 0 8px}
+#sinclave h3,#p-ajustes h3:first-child,#resumen h3{margin-top:0}
+p{margin:0 0 10px;max-width:66ch}
+li{max-width:64ch;margin-bottom:4px}
+a{color:var(--menta)}
+.suave{color:var(--suave)}.chico{font-size:17px;margin-top:10px}
+button,select,textarea,input,.boton{font:inherit;color:inherit;border:1px solid var(--linea);background:none;border-radius:6px;min-height:44px;padding:7px 16px}
+button,.boton{cursor:pointer}.boton{display:inline-flex;align-items:center}
+button:hover,.boton:hover{border-color:var(--menta)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible,#importar:focus-visible+*{outline:3px solid var(--menta);outline-offset:2px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--campo);border-color:var(--jade)}
+select,textarea,input{background:var(--hondo)}
+select{max-width:100%}textarea{width:100%;max-width:66ch;display:block}
+#importar{position:absolute;opacity:0;width:1px;height:1px;padding:0;min-height:0}
+.fila:has(#importar:focus-visible) .boton{outline:3px solid var(--menta)}
+.blanco{background:#fff;border-color:#fff;color:#0a1410;font-weight:700}
+.jade{background:var(--jade);border-color:var(--jade);color:#06140e;font-weight:700}
+button.on{background:#fff;border-color:#fff;color:#0a1410}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hoy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:34px}
+.hoy button{background:var(--campo);border-color:var(--campo);text-align:left;padding:14px 16px;display:grid}
+.hoy b{font-size:24px;line-height:1.2}.hoy .suave{color:#fff}
+#idiomas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:18px}
+#idiomas button{text-align:left;padding:10px 12px;display:grid}
+#idiomas b{font-size:22px;white-space:nowrap}#idiomas span{font-size:17px}
+.grupo{margin-bottom:12px}.grupo p{margin-bottom:4px}
+.acento{margin:26px 0;padding:22px 0;border-block:1px solid var(--linea)}
+.acento ul{margin:0;padding:0;list-style:none;columns:2;column-gap:32px}.acento li{break-inside:avoid;margin-bottom:8px}
+#foco{margin:10px 0 0;color:var(--menta);font-weight:700}
+.tabs{margin-bottom:18px}
+#aviso{color:var(--menta)}#aviso:empty{display:none}
+#modo-texto{margin:12px 0}.opciones{margin-bottom:16px}
+label{display:inline-flex;align-items:center;gap:8px}
+#estado{color:var(--menta);font-size:21px}
+#charla{max-height:60vh;overflow-y:auto;display:grid;gap:14px;margin-top:18px}
+#charla:empty{display:none}
+.t{font-size:22px;margin:0;overflow-wrap:anywhere}
+.t.yo{justify-self:end;background:var(--campo);padding:10px 16px;border-radius:12px 12px 2px 12px}
+#resumen{background:var(--hondo);padding:20px;border-radius:6px;margin-top:20px}
+.ficha{padding:18px 0;border-bottom:1px solid var(--linea)}
+.ficha .fila{margin-top:10px}.ficha p{margin-bottom:4px}
+.frase{font-size:26px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.lectura{font-style:italic;color:var(--menta)}
+.si{color:var(--menta)}.no{color:#ffb3a7;text-decoration:underline;text-underline-offset:5px}
+#clave{flex:1 1 220px}
+@media(max-width:700px){.hoy{grid-template-columns:1fr}.hoy button{padding:10px 14px}#idiomas{grid-template-columns:repeat(3,minmax(0,1fr))}.acento ul{columns:1}}
+.lid{transition:transform .35s;transform:translateY(-62px)}
+.pup{transition:r .35s}.halo{opacity:0;transition:opacity .35s}
+.piensa .lid{transform:translateY(-26px)}.oye .pup{r:19px}.habla .halo{opacity:.9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
